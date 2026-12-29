@@ -32,11 +32,8 @@ nav a:hover{color:var(--accent)}
 
 /* hero */
 .hero{min-height:100vh;min-height:100svh;padding:110px 0 40px;position:relative;overflow:hidden;border:0;display:flex;align-items:center}
-.hero-video{position:absolute;top:0;right:0;bottom:0;left:auto;width:68%;height:100%;object-fit:cover;object-position:50% 45%;z-index:0;
- -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:linear-gradient(90deg,#000e 0%,#000c 42%,#0000 72%),linear-gradient(#0000 70%,#000 100%)}
-.hero .wrap{position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:center}
+.hero-photo{display:block;width:calc(100% + clamp(0px,50vw - 600px,90px));height:auto;border-radius:10px;border:1px solid var(--line)}
 .hero .txt{position:relative;max-width:640px}
 .hero h1{margin-bottom:22px}
 .hero .sub{color:var(--fg);font-size:1.1rem;margin-bottom:34px}
@@ -93,8 +90,7 @@ footer li a:hover{color:var(--accent)}
 .social a.s-yt:hover,.social a.s-yt:focus-visible{background:#ff0000;border-color:#ff0000}
 
 @media(max-width:820px){
- .hero::after{background:linear-gradient(#0009,#000b 60%,#000 100%)}
- .hero-video{left:0;width:100%;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
  header .bar{padding:0 16px;height:80px}
  header.scrolled .bar{height:70px}
  .logo{font-size:1.7rem}
@@ -121,7 +117,7 @@ footer li a:hover{color:var(--accent)}
 .partners .wrap{text-align:center}
 .partners h2{margin-bottom:10px}
 .pstrip{margin-top:44px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.ptrack{display:flex;gap:28px;width:max-content;list-style:none;padding:14px 0;animation:pscroll 32s linear infinite}
+.ptrack{display:flex;gap:28px;width:max-content;list-style:none;padding:14px 0;animation:pscroll 48s linear infinite}
 .pstrip:hover .ptrack{animation-play-state:paused}
 .plogo{flex:0 0 auto;width:220px;height:120px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:16px 22px;
  box-shadow:0 14px 40px #000a,0 0 0 1px #ffffff1a;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
@@ -130,7 +126,7 @@ footer li a:hover{color:var(--accent)}
 .plogo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 @keyframes pscroll{to{transform:translateX(calc(-50% - 14px))}}
 @media(max-width:820px){
- .ptrack{gap:16px;animation-duration:24s}
+ .ptrack{gap:16px;animation-duration:36s}
  @keyframes pscroll{to{transform:translateX(calc(-50% - 8px))}}
  .plogo{width:150px;height:84px;padding:10px 14px;border-radius:10px}
 }

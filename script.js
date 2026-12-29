@@ -19,11 +19,3 @@ if (menuBtn && siteNav) {
     if (e.key === "Escape" && siteNav.classList.contains("open")) { setOpen(false); menuBtn.focus(); }
   });
 }
-
-
-// hero video: respect reduced-motion preference
-const heroVideo = document.querySelector(".hero-video");
-if (heroVideo && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  heroVideo.removeAttribute("autoplay");
-  heroVideo.pause();
-}

@@ -218,7 +218,7 @@ main.inner .policyContainer{width:min(860px,100% - 32px);margin-inline:auto}
 .tile.loaded img{opacity:1}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000d);opacity:0;transition:opacity .4s}
 .tile .tcap{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;justify-content:space-between;align-items:center;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
-.tile .tcap b{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600}
+.tile .tcap b{text-align:left;line-height:1.4;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600}
 .tile .tcap i{font-style:normal;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#00131f;background:var(--accent);padding:5px 10px;border-radius:999px}
 .tile:hover img,.tile:focus-visible img{transform:scale(1.07);filter:brightness(1.05) saturate(1.1)}
 .tile:hover::after,.tile:focus-visible::after{opacity:1}

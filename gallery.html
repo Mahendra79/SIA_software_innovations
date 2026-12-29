@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=14">
-<link rel="stylesheet" href="pages.css?v=16">
+<link rel="stylesheet" href="pages.css?v=17">
 </head>
 <body>
 <header id="hdr">
@@ -62,16 +62,16 @@
 (function(){
  var W="Aditya_Workshop_web/";
  var groups=[
-  ["Sia Team",["team_1.jpg","team_2.jpg","qunatum2.jpeg","qunatum4.jpeg","qunatum5.jpeg","quantum12.jpeg"]],
-  ["Company",["company.jpeg","company2.jpeg","company3.jpeg","company4.jpeg","company5.jpeg","company6.jpeg","company-1.jpeg","company-2.jpeg","company-3.jpeg","company-4.jpeg"]],
+  ["Sia Team",["sia-team-group.jpg","team_1.jpg","team_2.jpg","qunatum2.jpeg","qunatum4.jpeg","qunatum5.jpeg","quantum12.jpeg"]],
+  ["Company",[["sia-center-of-excellence-ribbon-cutting.jpg","SIA Center of Excellence — Ribbon Cutting"],["sia-center-of-excellence-opening-ceremony.jpg","SIA Center of Excellence — Opening Ceremony"],"company.jpeg","company2.jpeg","company3.jpeg","company4.jpeg","company5.jpeg","company6.jpeg","company-1.jpeg","company-2.jpeg","company-3.jpeg","company-4.jpeg"]],
   ["Google Cloud AI Hub",["google1.jpeg","google2.jpeg","google3.jpeg","google4.jpeg","google5.jpeg"]],
   ["Quantum",["qunatum3.jpeg","qunatum6.jpeg","qunatum7.jpeg","qunatum8.jpeg","qunatum9.jpeg","qunatum10.jpeg","qunatum11.jpeg"]],
-  ["MOU",["gandhinagar_university_01.jpeg","gandhinagar_university_02.jpeg","MOU_7.jpeg","MOU_8.jpeg","MOU_9.jpeg","MOU_20.jpeg"]],
+  ["MOU",[["sia-center-of-excellence-inauguration.jpg","SIA Center of Excellence Inauguration"],["qiskit-fall-fest-2026-felicitation.jpg","IBM Qiskit Fall Fest 2026 — Felicitation"],["qiskit-fall-fest-2026-awards.jpg","IBM Qiskit Fall Fest 2026 — Awards"],["mou-training-services-signing.jpg","MoU & Training Services Agreement Signing"],"gandhinagar_university_01.jpeg","gandhinagar_university_02.jpeg","MOU_7.jpeg","MOU_8.jpeg","MOU_9.jpeg","MOU_20.jpeg"]],
   ["University Visits",[1,2,3,4,5,6,10,11,12,13,14,15,16,17,18,19,21].map(function(n){return "MOU_"+n+".jpeg"}).concat(["university_image_1.jpg","university_image_2.jpg","university_image_3.jpg","university_image_4.jpg"])],
-  ["Workshop",["DSC_6197.jpeg","DSC_6198.JPG","DSC_6215.JPG","DSC_6216.jpg","DSC_6218.jpeg","DSC_6219.jpeg","DSC_6225.JPG","DSC_6227.JPG","DSC_6228.jpeg","DSC_6229.jpeg","DSC_6230.jpeg","DSC_6275.jpg","DSC_6280.jpg","DSC09205.JPG","DSC09227.JPG","DSC09228.JPG","DSC09275.JPG","IMG_6533.jpg","IMG_6538.jpg","IMG_6559.jpg","WhatsApp Image 2026-03-27 at 5.42.39 PM.jpeg","WhatsApp Image 2026-03-27 at 5.44.14 PM.jpeg","WhatsApp Image 2026-03-27 at 5.51.07 PM.jpeg","WhatsApp Image 2026-03-27 at 6.13.21 PM.jpeg","WhatsApp Image 2026-03-27 at 6.24.11 PM.jpeg"].map(function(n){return W+n})]
+  ["Workshop",[["quantum-workshop-session.jpg","Quantum Computing Workshop — Live Session"],["quantum-workshop-hands-on.jpg","Quantum Computing Workshop — Hands-on Training"],["quantum-workshop-discussion.jpg","Quantum Computing Workshop — Group Discussion"],["quantum-workshop-speaker.jpg","Quantum Computing Workshop — Speaker"]].concat(["DSC_6197.jpeg","DSC_6198.JPG","DSC_6215.JPG","DSC_6216.jpg","DSC_6218.jpeg","DSC_6219.jpeg","DSC_6225.JPG","DSC_6227.JPG","DSC_6228.jpeg","DSC_6229.jpeg","DSC_6230.jpeg","DSC_6275.jpg","DSC_6280.jpg","DSC09205.JPG","DSC09227.JPG","DSC09228.JPG","DSC09275.JPG","IMG_6533.jpg","IMG_6538.jpg","IMG_6559.jpg","WhatsApp Image 2026-03-27 at 5.42.39 PM.jpeg","WhatsApp Image 2026-03-27 at 5.44.14 PM.jpeg","WhatsApp Image 2026-03-27 at 5.51.07 PM.jpeg","WhatsApp Image 2026-03-27 at 6.13.21 PM.jpeg","WhatsApp Image 2026-03-27 at 6.24.11 PM.jpeg"].map(function(n){return W+n}))]
  ];
  var items=[];
- groups.forEach(function(g){g[1].forEach(function(f){items.push({cat:g[0],src:"assets/"+encodeURI(f),th:"assets/thumbs/"+encodeURI(f.replace(/.(jpe?g|JPG)$/i,".jpg"))})})});
+ groups.forEach(function(g){g[1].forEach(function(e){var f=Array.isArray(e)?e[0]:e;items.push({cat:g[0],name:Array.isArray(e)?e[1]:g[0],src:"assets/"+encodeURI(f),th:"assets/thumbs/"+encodeURI(f.replace(/.(jpe?g|JPG)$/i,".jpg"))})})});
 
  var rowsEl=document.getElementById("gRows");
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -83,11 +83,12 @@
   {title:"Workshops & Training",cats:["Workshop"],dir:"left",pace:4},
   {title:"Sia Team",cats:["Sia Team"],dir:"right",pace:6}
  ];
+ function esc(t){return t.replace(/&/g,"&amp;")}
  function rowTile(i,dup){
   var it=items[i];
-  return '<button class="tile rtile" data-i="'+i+'"'+(dup?' aria-hidden="true" tabindex="-1"':' aria-label="Open '+it.cat+' image"')+'>'+
-   '<img src="'+it.th+'" alt="'+(dup?'':'Sia Software Innovations — '+it.cat)+'" loading="lazy" decoding="async">'+
-   '<span class="tcap"><b>'+it.cat+'</b></span></button>';
+  return '<button class="tile rtile" data-i="'+i+'"'+(dup?' aria-hidden="true" tabindex="-1"':' aria-label="Open '+esc(it.name)+' image"')+'>'+
+   '<img src="'+it.th+'" alt="'+(dup?'':'Sia Software Innovations — '+esc(it.name))+'" loading="lazy" decoding="async">'+
+   '<span class="tcap"><b>'+esc(it.name)+'</b></span></button>';
  }
  rowsEl.innerHTML=rowDefs.map(function(r,k){
   r.list=[];items.forEach(function(it,i){if(r.cats.indexOf(it.cat)>-1)r.list.push(i)});
@@ -112,10 +113,10 @@
   img.classList.remove("in");img.style.setProperty("--dx",(dir||0)*40+"px");
   requestAnimationFrame(function(){
    img.onload=function(){img.classList.add("in")};
-   img.src=it.src;img.alt="Sia Software Innovations — "+it.cat;
+   img.src=it.src;img.alt="Sia Software Innovations — "+it.name;
    if(img.complete)img.classList.add("in");
   });
-  cap.textContent=it.cat;num.textContent=(pos+1)+" / "+list.length;
+  cap.textContent=it.name;num.textContent=(pos+1)+" / "+list.length;
  }
  function open(i,lst){
   list=lst;
