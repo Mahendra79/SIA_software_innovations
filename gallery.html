@@ -70,8 +70,17 @@
   ["University Visits",[1,2,3,4,5,6,10,11,12,13,14,15,16,17,18,19,21].map(function(n){return "MOU_"+n+".jpeg"}).concat(["university_image_1.jpg","university_image_2.jpg","university_image_3.jpg","university_image_4.jpg"])],
   ["Workshop",[["quantum-workshop-session.jpg","Quantum Computing Workshop — Live Session"],["quantum-workshop-hands-on.jpg","Quantum Computing Workshop — Hands-on Training"],["quantum-workshop-discussion.jpg","Quantum Computing Workshop — Group Discussion"],["quantum-workshop-speaker.jpg","Quantum Computing Workshop — Speaker"]].concat(["DSC_6197.jpeg","DSC_6198.JPG","DSC_6215.JPG","DSC_6216.jpg","DSC_6218.jpeg","DSC_6219.jpeg","DSC_6225.JPG","DSC_6227.JPG","DSC_6228.jpeg","DSC_6229.jpeg","DSC_6230.jpeg","DSC_6275.jpg","DSC_6280.jpg","DSC09205.JPG","DSC09227.JPG","DSC09228.JPG","DSC09275.JPG","IMG_6533.jpg","IMG_6538.jpg","IMG_6559.jpg","WhatsApp Image 2026-03-27 at 5.42.39 PM.jpeg","WhatsApp Image 2026-03-27 at 5.44.14 PM.jpeg","WhatsApp Image 2026-03-27 at 5.51.07 PM.jpeg","WhatsApp Image 2026-03-27 at 6.13.21 PM.jpeg","WhatsApp Image 2026-03-27 at 6.24.11 PM.jpeg"].map(function(n){return W+n}))]
  ];
+ // captions for photos where Nagesh appears (confirmed by the company)
+ var names={
+  "company3.jpeg":"Nagesh, Founder — In Discussion",
+  "company6.jpeg":"Nagesh, Founder — In Conversation",
+  "qunatum8.jpeg":"Nagesh, Founder — Quantum",
+  "qunatum10.jpeg":"Nagesh, Founder — With Quantum Hardware",
+  "MOU_4.jpeg":"Nagesh, Founder — Speaking at a University Visit",
+  "Aditya_Workshop_web/DSC09205.JPG":"Nagesh, Founder — Speaking at a Workshop"
+ };
  var items=[];
- groups.forEach(function(g){g[1].forEach(function(e){var f=Array.isArray(e)?e[0]:e;items.push({cat:g[0],name:Array.isArray(e)?e[1]:g[0],src:"assets/"+encodeURI(f),th:"assets/thumbs/"+encodeURI(f.replace(/.(jpe?g|JPG)$/i,".jpg"))})})});
+ groups.forEach(function(g){g[1].forEach(function(e){var f=Array.isArray(e)?e[0]:e;items.push({cat:g[0],name:Array.isArray(e)?e[1]:(names[f]||g[0]),src:"assets/"+encodeURI(f),th:"assets/thumbs/"+encodeURI(f.replace(/.(jpe?g|JPG)$/i,".jpg"))})})});
 
  var rowsEl=document.getElementById("gRows");
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
